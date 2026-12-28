@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Galzyr Companion Translator",
+  "version": "1.0",
+  "description": "Мгновенный перевод и сохранение слов для Lands of Galzyr",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ]
+}
