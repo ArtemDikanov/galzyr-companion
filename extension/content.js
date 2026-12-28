@@ -45,6 +45,8 @@ function showPopup(text, rect) {
 
   document.body.appendChild(host);
 
+  let currentTranslation = '';
+
   const shadow = host.attachShadow({ mode: 'open' })
   shadow.innerHTML = `
     <style>
@@ -106,18 +108,19 @@ function showPopup(text, rect) {
         }
 
         .addButton {
-            background: #10b981;
-            color: #064e3b;
+            background: #c72813;
+            color: #000000;
             font-weight: 600;
         }
 
         .addButton:hover {
-            background: #34d399;
+            background: #941010;
+             color: #ffffff;
         }
 
         .addButton:disabled {
-            background: #065f46;
-            color: #a7f3d0;
+            background: #5f0906;
+            color: #ffffff;
             cursor: default;
         }
     </style>
@@ -130,6 +133,25 @@ function showPopup(text, rect) {
         </div>
     </div>
   `
-  shadow.querySelector(".voiceButton").addEventListener('click', () => speakText(text))
-  shadow.querySelector(".addButton").addEventListener('click', () => console.log('Сохраняем: ' + text))  
+  chrome.runtime.sendMessage({ type: 'TRANSLATE', text }, (response) => {
+    const translateEl = shadow.querySelector('.textTranslate');
+    if (response && response.success) {
+        currentTranslation = response.translation;
+        translateEl.textContent = currentTranslation;
+    } else {
+        translateEl.textContent = response?.translation || 'Ошибка перевода';
+    }
+  });
+  
+  shadow.querySelector(".voiceButton").addEventListener('click', () => speakText(text));
+  const addButton = shadow.querySelector(".addButton");
+  addButton.addEventListener('click', () => {
+    if (!currentTranslation) return;
+    chrome.runtime.sendMessage({ type: 'SAVE_ITEM', en: text, ru: currentTranslation }, (response) => {
+        if (response && response.success) {
+            addButton.textContent = "Сохранено";
+            addButton.disabled = true;
+        } 
+    })
+  })  
 }

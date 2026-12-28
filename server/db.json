@@ -1,19 +1,6 @@
 {
   "currentSessionId": 1,
   "items": [
-    {
-      "id": 1798371084436,
-      "en": "suspicious badger",
-      "ru": "подозрительный барсук",
-      "type": "phrase",
-      "sessionId": 1
-    },
-    {
-      "id": 1798371060634,
-      "en": "suspicious badger",
-      "ru": "подозрительный барсук",
-      "type": "phrase",
-      "sessionId": 1
-    }
+    
   ]
 }
