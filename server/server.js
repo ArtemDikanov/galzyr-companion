@@ -1,8 +1,14 @@
 import express from 'express';
 import cors from 'cors';
 import fs from 'fs/promises';
+import http from 'http';
+import { Server } from 'socket.io';
 
 const app = express();
+const httpServer = http.createServer(app);
+const io = new Server(httpServer, {
+  cors: { origin: '*' } // разрешаем телефонам подключаться с порта 5173
+});
 const PORT = 3000;
 const DB_PATH = './db.json';
 
@@ -48,6 +54,7 @@ app.post('/api/items', async (req, res) => {
     }
     db.items.unshift(newItem)
     await writeDb(db)
+    io.emit('item_added', newItem);
     res.status(201).json(newItem)
   } catch (error) { 
     res.status(500).json({ error: 'Ошибка сохранения' }); 
@@ -59,6 +66,7 @@ app.post('/api/sessions/next', async (req, res) => {
     const db = await readDb()
     db.currentSessionId += 1
     await writeDb(db)  
+    io.emit('session_changed', db.currentSessionId);
     res.json({ currentSessionId: db.currentSessionId })
   } catch (error) { 
     res.status(500).json({ error: 'Ошибка' }); 
@@ -67,6 +75,7 @@ app.post('/api/sessions/next', async (req, res) => {
 
 // 4. Запуск сервера
 // '0.0.0.0' означает, что сервер принимает подключения не только с ноута, но и по домашнему Wi-Fi
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Сервер запущен на http://localhost:${PORT}`);
+httpServer.listen(PORT, '0.0.0.0', () => {
+  console.log(`Сервер + WebSocket запущены на http://localhost:${PORT}`);
 });
+

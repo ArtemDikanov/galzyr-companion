@@ -1,6 +1,47 @@
 {
-  "currentSessionId": 1,
+  "currentSessionId": 2,
   "items": [
-    
+    {
+      "id": 1798546791924,
+      "en": "Sarewar's market",
+      "ru": "Рынок Сарвара",
+      "type": "phrase",
+      "sessionId": 2
+    },
+    {
+      "id": 1798546780148,
+      "en": "market",
+      "ru": "рынок",
+      "type": "word",
+      "sessionId": 2
+    },
+    {
+      "id": 1798546756712,
+      "en": "animals",
+      "ru": "животные",
+      "type": "word",
+      "sessionId": 2
+    },
+    {
+      "id": 1798546673412,
+      "en": "sale as well",
+      "ru": "продажа тоже",
+      "type": "phrase",
+      "sessionId": 1
+    },
+    {
+      "id": 1798546650642,
+      "en": "lively trade",
+      "ru": "оживленная торговля",
+      "type": "phrase",
+      "sessionId": 1
+    },
+    {
+      "id": 1798546629431,
+      "en": "plenty",
+      "ru": "множество",
+      "type": "word",
+      "sessionId": 1
+    }
   ]
 }
